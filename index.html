@@ -75,9 +75,23 @@
   .reve-note-box { background-color: var(--reve-crimson-light); border-left: 3px solid var(--reve-crimson); padding: 10px 16px; font-size: 12.5px; color: var(--reve-navy); font-weight: 500; }
   .reve-dojo-meta { font-size: 11.5px; color: var(--reve-muted); letter-spacing: 0.06em; }
   @media (max-width: 768px) {
-    .reve-schedule-section { padding: 24px 16px; }
-    .reve-title { font-size: 20px; }
-    .reve-title-en { display: block; margin-left: 0; margin-top: 2px; }
+    .reve-schedule-section { padding: 18px 10px; }
+    .reve-schedule-header { padding-bottom: 12px; margin-bottom: 14px; gap: 10px; }
+    .reve-stamp { width: 34px; height: 34px; font-size: 17px; }
+    .reve-kicker { font-size: 9.5px; letter-spacing: 0.1em; }
+    .reve-title { font-size: 17px; }
+    .reve-title-en { display: block; margin-left: 0; margin-top: 2px; font-size: 12px; }
+    .reve-legend { gap: 12px; font-size: 11px; }
+    .reve-calendar-table { min-width: 0; width: 100%; }
+    .reve-calendar-table thead th { font-size: 11px; padding: 6px 2px; letter-spacing: 0.04em; }
+    .reve-calendar-table tbody td { height: 76px; }
+    .reve-cell { min-height: 76px; }
+    .reve-cell-date { font-size: 11.5px; padding: 4px 2px 2px 2px; }
+    .reve-cell-coach { font-size: 9px; line-height: 1.15; padding: 3px 1px 2px 1px; min-height: 20px; overflow-wrap: anywhere; }
+    .reve-cell-menu { font-size: 9.5px; line-height: 1.2; padding: 3px 2px 4px 2px; overflow-wrap: anywhere; }
+    .reve-cell.is-private .reve-cell-menu { font-size: 9px; }
+    .reve-holiday-banner { font-size: 11.5px; letter-spacing: 0.06em; padding: 8px 6px; margin: 4px 4px 6px 4px; }
+    .reve-note-box { font-size: 11px; padding: 8px 10px; }
   }
 </style>
 </head>
@@ -93,6 +107,7 @@
     <nav class="main" aria-label="メインメニュー">
       <a href="#philosophy">理念</a>
       <a href="#programs">コース・料金</a>
+      <a href="#schedule-december">今月の教室メニュー</a>
       <a href="#trial">体験・見学</a>
       <a href="#coaches">指導陣</a>
       <a href="results.html">大会実績</a>
@@ -111,6 +126,7 @@
   <nav id="drawer" aria-label="モバイルメニュー">
     <a href="#philosophy">理念<span>Philosophy</span></a>
     <a href="#programs">コース・料金<span>Programs</span></a>
+    <a href="#schedule-december">今月の教室メニュー<span>Schedule</span></a>
     <a href="#trial">体験・見学<span>First Visit</span></a>
     <a href="#founder">代表 原田隆雅<span>Founder</span></a>
     <a href="#coaches">指導陣<span>Coaches</span></a>
