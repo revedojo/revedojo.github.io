@@ -94,3 +94,5 @@
 .rd-back{margin:28px 0 0}
 .rk-more{display:inline-block;margin:10px 0 0 4px;font-size:14px;color:var(--ink);text-underline-offset:4px}
 .rk-more-top{margin:14px 0 0}
+.rd-text b{font-weight:700}
+.rd-lead2{font:600 clamp(19px,2.4vw,24px)/1.7 var(--jserif);color:var(--beniB);margin:22px 0 !important}
