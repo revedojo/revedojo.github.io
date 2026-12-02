@@ -46,3 +46,14 @@
 @media(max-width:600px){.tok-t th,.tok-t td{display:block;width:auto}.tok-t th{padding-bottom:6px;border-bottom:0}.tok-t td{padding-top:0}}
 .ship small{display:block;margin-top:4px;font-size:13px;color:var(--sub)}
 .ship a{color:var(--ink)}
+
+/* レイヴくん！ */
+.rk{background:var(--pure)}
+.rk .prod{background:var(--washi)}
+.rk-head{max-width:760px;margin-bottom:clamp(28px,4vw,44px)}
+.rk-head h2{margin:6px 0 0}
+.rk-lead{margin:14px 0 0;color:var(--sub);font-size:15.5px}
+.rk-notes{margin:clamp(24px,3vw,36px) 0 0;padding:0;list-style:none;max-width:880px}
+.rk-notes li{position:relative;padding:0 0 0 18px;margin:0 0 8px;font-size:14px;color:var(--sub)}
+.rk-notes li::before{content:"";position:absolute;left:0;top:.85em;width:8px;height:1px;background:var(--ink)}
+.rk-notes a{color:var(--ink)}
