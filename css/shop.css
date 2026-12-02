@@ -58,3 +58,39 @@
 .rk-notes li::before{content:"";position:absolute;left:0;top:.85em;width:8px;height:1px;background:var(--ink)}
 .rk-notes a{color:var(--ink)}
 .rk-set{margin:12px 0 0;padding:4px 12px;background:var(--beniB);color:#fff;font-size:13px;font-weight:500;letter-spacing:.04em}
+
+/* レイヴくん！ 詳細ページ（revekun.html） */
+.rd-jump{display:flex;flex-wrap:wrap;gap:8px 22px;margin:22px 0 0;font-size:14px}
+.rd-jump a{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.rd-two{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,72px)}
+.rd-two h2{margin-top:6px}
+.rd-text p{margin:0 0 14px;font-size:15.5px}
+.rd-note{font-size:13px;color:var(--sub)}
+.rd-pk{margin-top:24px}
+.rd-list{list-style:none;margin:14px 0 18px;padding:0;display:grid;gap:10px}
+.rd-list li{font-size:14.5px;padding-left:14px;border-left:2px solid var(--beniB)}
+.rd-list b{display:block;font-weight:700;font-size:15px}
+.rd-pnote{margin:18px 0 0;font-size:14px;color:var(--sub)}
+.rd-h3{font:600 clamp(20px,2.4vw,26px)/1.4 var(--jserif);margin:34px 0 14px}
+.rd-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.rd-cards>div{background:var(--pure);border:1px solid var(--line);padding:18px}
+.rd-cards b{display:block;font-size:16px;margin-bottom:6px}
+.rd-cards p{margin:0;font-size:14.5px;color:var(--sub)}
+.rd-steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.rd-steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.rd-steps li:first-child{border-top:1px solid var(--line)}
+.rd-steps li::before{content:counter(s);grid-row:span 2;width:36px;height:36px;display:grid;place-items:center;background:var(--kachi);color:#fff;font:500 18px var(--serif)}
+.rd-steps b{font:600 16px/1.6 var(--jserif)}
+.rd-steps span{font-size:14.5px;color:var(--sub)}
+.rd-qr{grid-column:2;display:flex;align-items:center;gap:18px;margin-top:6px}
+.rd-qr img{width:140px;height:140px;border:1px solid var(--line);background:#fff}
+.rd-qr p{margin:0;font-size:14px}
+@media(max-width:860px){.rd-two{grid-template-columns:1fr}.rd-qr{grid-column:auto}}
+.rd-flyer{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:22px}
+.rd-flyer figure{margin:0;background:var(--pure);border:1px solid var(--line);padding:10px}
+.rd-flyer img{display:block;width:100%;height:auto}
+.rd-flyer figcaption{margin-top:8px;font-size:13px;color:var(--sub);text-align:center}
+.rd-flyer .noimg{display:none}
+.rd-back{margin:28px 0 0}
+.rk-more{display:inline-block;margin:10px 0 0 4px;font-size:14px;color:var(--ink);text-underline-offset:4px}
+.rk-more-top{margin:14px 0 0}
