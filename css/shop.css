@@ -57,3 +57,4 @@
 .rk-notes li{position:relative;padding:0 0 0 18px;margin:0 0 8px;font-size:14px;color:var(--sub)}
 .rk-notes li::before{content:"";position:absolute;left:0;top:.85em;width:8px;height:1px;background:var(--ink)}
 .rk-notes a{color:var(--ink)}
+.rk-set{margin:12px 0 0;padding:4px 12px;background:var(--beniB);color:#fff;font-size:13px;font-weight:500;letter-spacing:.04em}
