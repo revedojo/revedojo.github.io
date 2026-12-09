@@ -1142,3 +1142,18 @@ ko: 전송하지 못했습니다. 번거로우시겠지만 revedojo@gmail.com �
 en: [Junior academy trial request (1 hour, ¥1,100)]\nChild’s name:\nSchool grade / age:\nTable tennis experience: none / yes (  years)\nPreferred date and time:\nOther questions:
 zh: 【青少年班体验申请（1小时 ¥1,100）】\n孩子姓名：\n年级·年龄：\n乒乓球经验：无 ／ 有（　年）\n希望日期时间：\n其他问题：
 ko: 【주니어 교실 체험 희망(1시간 ¥1,100)】\n자녀 이름:\n학년·나이:\n탁구 경험: 없음 / 있음(  년)\n희망 일시:\n기타 질문:
+
+= 2027年1月から予約システムが新しくなります
+en: Our booking system changes in January 2027
+zh: 预约系统将于2027年1月更新
+ko: 2027년 1월부터 예약 시스템이 새로워집니다
+
+= 12月31日までは現在の予約サイトをご利用ください。1月1日以降のご予約は、新しい予約システムから受け付けます。
+en: Until December 31, please use the current booking site. From January 1, bookings are taken through the new system.
+zh: 12月31日前请使用现有预约网站。1月1日起，将通过新的预约系统受理预约。
+ko: 12월 31일까지는 현재 예약 사이트를 이용해 주세요. 1월 1일 이후 예약은 새 예약 시스템에서 받습니다.
+
+= 1月以降の予約システムはこちら（revedojo.net/yoyaku/）→
+en: New booking system from January (revedojo.net/yoyaku/) →
+zh: 1月起的预约系统请点此（revedojo.net/yoyaku/）→
+ko: 1월 이후 예약 시스템은 여기(revedojo.net/yoyaku/) →

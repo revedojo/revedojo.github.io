@@ -662,3 +662,18 @@ ko: 어른을 위한 진지한 탁구 레슨 & 건강 서클.
 en: From people in their 60s and 70s to beginners, experienced coaches teach each person with care. In a bright, open space, enjoy both better health and the joy of getting better.
 zh: 从60、70多岁的成年人到初学者，经验丰富的教练因人而异细心指导。在明亮开阔的空间里，兼顾健康与进步的喜悦。
 ko: 60~70대 어른 세대부터 초보자까지 경험 풍부한 코치가 한 사람 한 사람에 맞춰 정성껏 지도. 밝고 개방적인 공간에서 건강 만들기와 실력 향상의 기쁨을 함께 누릴 수 있습니다.
+
+= 2027年1月から予約システムが新しくなります
+en: Our booking system changes in January 2027
+zh: 预约系统将于2027年1月更新
+ko: 2027년 1월부터 예약 시스템이 새로워집니다
+
+= 12月31日までは現在の予約サイトをご利用ください。1月1日以降のご予約は、新しい予約システムから受け付けます。
+en: Until December 31, please use the current booking site. From January 1, bookings are taken through the new system.
+zh: 12月31日前请使用现有预约网站。1月1日起，将通过新的预约系统受理预约。
+ko: 12월 31일까지는 현재 예약 사이트를 이용해 주세요. 1월 1일 이후 예약은 새 예약 시스템에서 받습니다.
+
+= 1月以降の予約システムはこちら（revedojo.net/yoyaku/）→
+en: New booking system from January (revedojo.net/yoyaku/) →
+zh: 1月起的预约系统请点此（revedojo.net/yoyaku/）→
+ko: 1월 이후 예약 시스템은 여기(revedojo.net/yoyaku/) →
