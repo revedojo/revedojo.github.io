@@ -22,6 +22,78 @@
 .lsw li a[aria-current]{font-weight:700;color:#B91C1C}
 @media(max-width:520px){.lsw summary{padding:0 9px}.lsw .lsw-t{display:none}}
 </style><script>document.addEventListener("click",function(e){document.querySelectorAll("details.lsw[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})});</script>
+<style>
+  .reve-schedule-section {
+    --reve-navy: #0d1321;
+    --reve-crimson: #b91c1c;
+    --reve-crimson-light: #fdf2f2;
+    --reve-gray-bg: #f1f3f5;
+    --reve-border: #d1d5db;
+    --reve-text: #111827;
+    --reve-muted: #64748b;
+    --reve-serif: "Noto Serif CJK JP", "Shippori Mincho", "Yu Mincho", serif;
+    --reve-sans: "Noto Sans CJK JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    font-family: var(--reve-sans);
+    background-color: #ffffff;
+    color: var(--reve-text);
+    width: 100%;
+    margin: 32px auto 0 auto;
+    padding: 32px 36px;
+    box-sizing: border-box;
+    border: 1px solid var(--reve-border);
+  }
+  .reve-schedule-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; padding-bottom: 20px; border-bottom: 2px solid var(--reve-navy); margin-bottom: 24px; }
+  .reve-schedule-brand { display: flex; align-items: center; gap: 14px; }
+  .reve-stamp { width: 44px; height: 44px; background-color: var(--reve-crimson); color: #ffffff; font-family: var(--reve-serif); font-weight: 700; font-size: 22px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .reve-kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.16em; color: var(--reve-crimson); margin: 0 0 4px 0; }
+  .reve-title { font-family: var(--reve-serif); font-size: 23px; font-weight: 700; color: var(--reve-navy); margin: 0; line-height: 1.25; letter-spacing: 0.04em; }
+  .reve-title-en { font-family: var(--reve-serif); font-style: italic; font-weight: 400; font-size: 14px; color: var(--reve-muted); margin-left: 10px; }
+  .reve-legend { display: flex; align-items: center; gap: 20px; font-size: 12px; font-weight: 600; color: var(--reve-navy); }
+  .reve-legend-item { display: flex; align-items: center; gap: 8px; }
+  .reve-legend-box-class { width: 16px; height: 16px; background: #ffffff; border: 1px solid var(--reve-border); border-top: 3px solid var(--reve-crimson); display: inline-block; }
+  .reve-legend-box-private { width: 16px; height: 16px; background: var(--reve-gray-bg); border: 1px solid var(--reve-border); display: inline-block; }
+  .reve-calendar-wrap { width: 100%; overflow-x: auto; }
+  .reve-calendar-table { width: 100%; min-width: 720px; border-collapse: collapse; table-layout: fixed; border: 1px solid var(--reve-navy); }
+  .reve-calendar-table thead th { background-color: var(--reve-navy); color: #ffffff; font-family: var(--reve-serif); font-size: 14px; font-weight: 700; padding: 10px 4px; text-align: center; border-right: 1px solid #243047; letter-spacing: 0.12em; }
+  .reve-calendar-table thead th:last-child { border-right: none; }
+  .reve-calendar-table thead th.sat { color: #93c5fd; }
+  .reve-calendar-table thead th.sun { color: #fca5a5; }
+  .reve-calendar-table tbody td { border: 1px solid var(--reve-border); vertical-align: top; padding: 0; height: 112px; background-color: #ffffff; }
+  .reve-cell { display: flex; flex-direction: column; height: 100%; min-height: 112px; box-sizing: border-box; }
+  .reve-cell.is-class { background-color: #ffffff; border-top: 3px solid var(--reve-crimson); }
+  .reve-cell.is-private { background-color: var(--reve-gray-bg); border-top: 3px solid #cbd5e1; }
+  .reve-cell.is-empty { background-color: #fafafa; }
+  .reve-cell-date { font-family: var(--reve-serif); font-size: 15px; font-weight: 700; padding: 7px 8px 4px 8px; text-align: center; color: var(--reve-navy); border-bottom: 1px dotted #e2e8f0; }
+  .reve-cell-date.sat { color: #1d4ed8; }
+  .reve-cell-date.sun, .reve-cell-date.holiday-red { color: var(--reve-crimson); }
+  .reve-cell-coach { font-size: 11.5px; font-weight: 600; color: var(--reve-muted); text-align: center; padding: 6px 4px 4px 4px; min-height: 22px; border-bottom: 1px dotted #e2e8f0; display: flex; align-items: center; justify-content: center; }
+  .reve-cell.is-class .reve-cell-coach { color: #7f1d1d; }
+  .reve-cell-menu { flex: 1; display: flex; align-items: center; justify-content: center; text-align: center; padding: 6px 6px 8px 6px; font-size: 13.5px; font-weight: 700; line-height: 1.35; color: var(--reve-navy); }
+  .reve-cell.is-private .reve-cell-menu { font-size: 12.5px; font-weight: 600; color: var(--reve-muted); }
+  .reve-holiday-banner { background-color: var(--reve-navy); color: #ffffff; font-family: var(--reve-serif); font-size: 15px; font-weight: 700; letter-spacing: 0.14em; text-align: center; padding: 12px 16px; border-left: 4px solid var(--reve-crimson); border-right: 4px solid var(--reve-crimson); margin: 6px 10px 10px 10px; }
+  .reve-schedule-footer { margin-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+  .reve-note-box { background-color: var(--reve-crimson-light); border-left: 3px solid var(--reve-crimson); padding: 10px 16px; font-size: 12.5px; color: var(--reve-navy); font-weight: 500; }
+  .reve-dojo-meta { font-size: 11.5px; color: var(--reve-muted); letter-spacing: 0.06em; }
+  @media (max-width: 768px) {
+    .reve-schedule-section { padding: 18px 10px; }
+    .reve-schedule-header { padding-bottom: 12px; margin-bottom: 14px; gap: 10px; }
+    .reve-stamp { width: 34px; height: 34px; font-size: 17px; }
+    .reve-kicker { font-size: 9.5px; letter-spacing: 0.1em; }
+    .reve-title { font-size: 17px; }
+    .reve-title-en { display: block; margin-left: 0; margin-top: 2px; font-size: 12px; }
+    .reve-legend { gap: 12px; font-size: 11px; }
+    .reve-calendar-table { min-width: 0; width: 100%; }
+    .reve-calendar-table thead th { font-size: 11px; padding: 6px 2px; letter-spacing: 0.04em; }
+    .reve-calendar-table tbody td { height: 76px; }
+    .reve-cell { min-height: 76px; }
+    .reve-cell-date { font-size: 11.5px; padding: 4px 2px 2px 2px; }
+    .reve-cell-coach { font-size: 9px; line-height: 1.15; padding: 3px 1px 2px 1px; min-height: 20px; overflow-wrap: anywhere; }
+    .reve-cell-menu { font-size: 9.5px; line-height: 1.2; padding: 3px 2px 4px 2px; overflow-wrap: anywhere; }
+    .reve-cell.is-private .reve-cell-menu { font-size: 9px; }
+    .reve-holiday-banner { font-size: 11.5px; letter-spacing: 0.06em; padding: 8px 6px; margin: 4px 4px 6px 4px; }
+    .reve-note-box { font-size: 11px; padding: 8px 10px; }
+  }
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="kamon" viewBox="170.1 89.5 446 446"><path fill="currentColor" fill-rule="evenodd" d="M 558.01 391.91 L 545.54 380.16 L 542.93 333.25 L 525.6 317.43 L 505.98 327.67 L 495.43 341.3 L 495.93 357.71 L 487.43 361.13 L 481.09 358.59 L 487.69 355.75 L 488.33 344.53 L 476.51 339.09 L 472.16 353.63 L 478.01 360.89 L 488.67 365.18 L 492.72 370.85 L 474.03 364.77 L 456.11 345.37 L 429.47 335.52 L 408.57 328.62 L 425.01 343.37 L 446.82 361.45 L 472.54 367.18 L 487.16 380.48 L 480.36 379.77 L 471.12 372.69 L 462 371.12 L 451.54 382.27 L 462.15 389.82 L 471.66 383.62 L 470.82 376.49 L 476.17 380.8 L 477.38 389.77 L 462.94 397.55 L 456.57 413.57 L 457.31 435.66 L 479.67 442.65 L 521.79 421.54 L 536.91 426.07 L 456.91 493.21 L 329.25 493.21 L 249.18 426.07 L 264.29 421.54 L 306.36 442.65 L 328.63 435.66 L 329.57 413.57 L 323.13 397.55 L 308.67 389.77 L 309.95 380.8 L 315.24 376.49 L 314.33 383.62 L 323.92 389.82 L 334.54 382.27 L 324.11 371.12 L 314.9 372.69 L 305.73 379.77 L 298.93 380.48 L 313.47 367.18 L 339.25 361.45 L 361.01 343.37 L 377.57 328.62 L 356.51 335.52 L 329.91 345.37 L 312.2 364.77 L 293.33 370.85 L 297.32 365.18 L 308.01 360.89 L 313.98 353.63 L 309.52 339.09 L 297.73 344.53 L 298.39 355.75 L 304.94 358.59 L 298.58 361.13 L 290.18 357.71 L 290.59 341.3 L 279.97 327.67 L 260.43 317.43 L 243.14 333.25 L 240.49 380.16 L 228.14 391.91 L 209.27 285.6 L 273.15 175.08 L 373.65 138.49 L 369.12 157.32 L 329.82 183.05 L 324.78 205.92 L 343.48 217.83 L 360.61 220.15 L 374.55 211.56 L 381.63 217.08 L 382.76 223.89 L 376.88 219.64 L 366.92 224.65 L 368.02 237.65 L 382.95 234.23 L 386.25 225.42 L 384.54 214.01 L 387.55 207.74 L 391.72 227.05 L 383.69 252.19 L 388.52 280.11 L 393.04 301.79 L 397.59 280.11 L 402.34 252.19 L 394.32 227.05 L 398.62 207.74 L 401.48 214.01 L 399.87 225.42 L 403.13 234.23 L 418.01 237.65 L 419.23 224.65 L 409.11 219.64 L 403.32 223.89 L 404.41 217.08 L 411.66 211.56 L 425.59 220.15 L 442.55 217.83 L 461.17 205.92 L 456.11 183.05 L 416.95 157.32 L 412.43 138.49 L 512.99 175.08 L 576.76 285.6Z M 545.86 418.51 L 519.28 412.55 L 488.33 429.59 L 509.07 386.72 L 535.93 347.31 L 536.57 382.5 L 555.97 403.57 L 554.59 411.22Z M 230.14 403.57 L 249.52 382.5 L 250.16 347.31 L 276.98 386.72 L 297.6 429.59 L 266.76 412.55 L 240.15 418.51 L 231.41 411.22Z M 404.41 135.58 L 401.16 134.72 L 410.33 163.96 L 440.54 182.14 L 393.04 185.66 L 345.61 182.14 L 375.74 163.96 L 384.9 134.72 L 381.56 135.58 L 393.04 131.4Z M 538.51 145.76 L 393.04 92.81 L 247.5 145.76 L 170.18 279.84 L 197.05 432.36 L 315.59 531.84 L 470.33 531.84 L 589.02 432.36 L 615.89 279.84Z M 538.51 145.76 M 372.54 292.45 L 383.52 280.42 L 380.14 257.59 L 370.32 273.36Z M 372.54 292.45 M 359.37 280.37 L 379.44 250.04 L 383.69 238.12 L 369.46 242.07 L 363.3 261.09Z M 359.37 280.37 M 342.61 268.77 L 358.27 261.84 L 363.82 242.71 L 349.42 251.08Z M 342.61 268.77 M 334.74 252.93 L 362.89 236.89 L 361.68 225.76 L 348.07 238.09Z M 334.74 252.93 M 357.39 223.94 L 343.8 223.04 L 323.78 239.33 L 341.1 236.8Z M 357.39 223.94 M 340.54 221.5 L 328.37 215.96 L 324.78 205.92 L 323.24 235.7Z M 340.54 221.5 M 339.02 240.02 L 323.78 242.71 L 325.54 255.59Z M 339.02 240.02 M 402.66 280.42 L 413.53 292.45 L 415.7 273.36 L 406.02 257.59Z M 402.66 280.42 M 426.74 280.37 L 422.72 261.09 L 416.55 242.07 L 402.33 238.12 L 406.71 250.04Z M 426.74 280.37 M 443.4 268.77 L 436.63 251.08 L 422.39 242.71 L 427.63 261.84Z M 443.4 268.77 M 437.98 238.09 L 424.36 225.76 L 423.04 236.89 L 451.41 252.93Z M 437.98 238.09 M 462.34 239.33 L 442.23 223.04 L 428.52 223.94 L 444.98 236.8Z M 462.34 239.33 M 445.5 221.5 L 462.84 235.7 L 461.17 205.92 L 457.65 215.96Z M 445.5 221.5 M 462.34 242.71 L 447.11 240.02 L 460.58 255.59Z M 462.34 242.71 M 379.68 351.04 L 363.82 347.6 L 345.8 361.95 L 364.18 362.46Z M 379.68 351.04 M 357.09 374.69 L 375.8 368.49 L 339.43 366.3 L 327.08 368.49 L 337.57 378.86Z M 357.09 374.69 M 355.39 391.71 L 374.21 388.68 L 360.16 378.55 L 341.1 383.49Z M 355.39 391.71 M 364.41 403.5 L 336.39 387.12 L 327.35 393.71 L 344.88 399.41Z M 364.41 403.5 M 327.92 398.33 L 333.95 410.53 L 358.2 419.87 L 347.2 406.11Z M 327.92 398.33 M 334.21 414.22 L 335.44 427.52 L 328.63 435.66 L 355.29 422.08Z M 334.21 414.22 M 361.14 418.18 L 371.35 410.16 L 351.04 406.32Z M 361.14 418.18 M 341.5 323.19 L 332.76 339.46 L 354.26 331.02 L 359.16 315.58Z M 341.5 323.19 M 327.35 323.19 L 314.03 338.11 L 317.74 352.3 L 325.94 342.69 L 342.19 310.07Z M 327.35 323.19 M 323.92 301.48 L 311.83 316.21 L 311.76 332.75 L 325.66 318.55Z M 323.92 301.48 M 299.89 321.52 L 296.11 339.55 L 306.36 334.98 L 306.13 302.5Z M 299.89 321.52 M 284.77 325.43 L 292.37 336.67 L 295.23 316.21 L 288.74 299.82Z M 284.77 325.43 M 281.77 323.36 L 285.46 301.21 L 260.43 317.43 L 270.87 315.62Z M 281.77 323.36 M 303.86 293.25 L 291.82 298.1 L 297.06 312.66Z M 303.86 293.25 M 426.85 315.58 L 431.84 331.02 L 453.25 339.46 L 444.48 323.18Z M 426.85 315.58 M 443.88 310.07 L 460.17 342.69 L 468.3 352.3 L 471.99 338.11 L 458.62 323.19Z M 443.88 310.07 M 462.27 301.48 L 460.41 318.55 L 474.34 332.75 L 474.2 316.21Z M 462.27 301.48 M 479.92 302.45 L 479.84 334.98 L 489.99 339.55 L 486.16 321.52Z M 479.92 302.45 M 490.74 316.21 L 493.73 336.68 L 501.31 325.43 L 497.27 299.82Z M 490.74 316.21 M 504.35 323.36 L 515.2 315.62 L 525.6 317.43 L 500.59 301.21Z M 504.35 323.36 M 494.26 298.1 L 482.21 293.25 L 489.03 312.66Z M 494.26 298.1 M 421.89 362.46 L 440.33 361.95 L 422.28 347.6 L 406.36 351.04Z M 421.89 362.46 M 428.98 374.69 L 448.45 378.86 L 458.96 368.49 L 446.58 366.3 L 410.2 368.49Z M 428.98 374.69 M 411.89 388.68 L 430.71 391.71 L 445.05 383.49 L 425.79 378.55Z M 411.89 388.68 M 421.61 403.5 L 441.11 399.41 L 458.78 393.71 L 449.66 387.12Z M 421.61 403.5 M 428 419.87 L 452.2 410.53 L 458.2 398.34 L 438.92 406.11Z M 428 419.87 M 451.86 414.22 L 430.86 422.08 L 457.31 435.66 L 450.52 427.52Z M 451.86 414.22 M 414.71 410.16 L 425.01 418.18 L 434.89 406.32Z M 414.71 410.16 M 410.47 313.1 L 401.23 324.41 L 396.06 338.04 L 393.04 354.03 L 390.07 338.04 L 384.79 324.41 L 375.61 313.1 L 363.25 302.5 L 378.66 307.83 L 393.04 310.18 L 407.38 307.83 L 422.72 302.5Z M 459.54 289.45 L 441.11 291.89 L 452.39 277.25 L 458.3 263.74 L 440.88 252.93 L 448.45 273.12 L 444.75 272.96 L 428.88 266.02 L 433.57 290.7 L 428.17 289.08 L 418.79 276.11 L 416.25 294.99 L 414.61 298.24 L 401.91 284.51 L 397.43 303.74 L 393.04 306.85 L 388.72 303.74 L 384.15 284.51 L 371.55 298.24 L 369.81 294.99 L 367.44 276.11 L 357.88 289.08 L 352.5 290.7 L 357.2 266.02 L 341.3 272.96 L 337.57 273.12 L 345.1 252.93 L 327.64 263.74 L 333.65 277.25 L 344.88 291.89 L 326.51 289.45 L 311.95 291.02 L 311.42 311.54 L 325.02 294.93 L 326.7 298.29 L 328.63 315.55 L 347.66 299.07 L 349.01 304.45 L 342.38 319.27 L 360.07 311.84 L 363.65 311.73 L 358.2 329.54 L 377.04 323.9 L 381.95 326.08 L 381.31 331.41 L 367.04 344.93 L 385.13 349.08 L 383.31 352.2 L 368.14 363.67 L 384.15 365.48 L 388.19 369.22 L 364.41 377.48 L 378.45 387.79 L 380.46 390.96 L 359.15 394.46 L 377.22 404.28 L 385.99 392.29 L 393.04 375.13 L 400.06 392.29 L 408.64 404.28 L 426.84 394.46 L 405.61 390.96 L 407.58 387.79 L 421.61 377.48 L 397.84 369.22 L 401.91 365.48 L 418.01 363.67 L 402.79 352.2 L 400.89 349.08 L 419.1 344.93 L 404.76 331.41 L 404.1 326.08 L 409.04 323.9 L 427.83 329.54 L 422.39 311.73 L 425.98 311.84 L 443.66 319.27 L 437.09 304.45 L 438.39 299.07 L 457.31 315.55 L 459.29 298.29 L 460.99 294.93 L 474.74 311.54 L 474.2 291.02Z M 459.54 289.45"/></symbol></svg>
@@ -35,6 +107,7 @@
     <nav class="main" aria-label="メインメニュー">
       <a href="#philosophy">理念</a>
       <a href="#programs">コース・料金</a>
+      <a href="#schedule-december">今月の教室メニュー</a>
       <a href="#trial">体験・見学</a>
       <a href="#coaches">指導陣</a>
       <a href="results.html">大会実績</a>
@@ -53,6 +126,7 @@
   <nav id="drawer" aria-label="モバイルメニュー">
     <a href="#philosophy">理念<span>Philosophy</span></a>
     <a href="#programs">コース・料金<span>Programs</span></a>
+    <a href="#schedule-december">今月の教室メニュー<span>Schedule</span></a>
     <a href="#trial">体験・見学<span>First Visit</span></a>
     <a href="#founder">代表 原田隆雅<span>Founder</span></a>
     <a href="#coaches">指導陣<span>Coaches</span></a>
@@ -175,6 +249,84 @@
           <figcaption>スマートフォンのカメラで読み取ると、友だち追加の画面が開きます。<br><a href="https://lin.ee/5Swec1q" target="_blank" rel="noopener noreferrer">読み取れない方はこちら（LINEの友だち追加ページ）</a></figcaption>
         </figure>
       </div>
+<div class="reve-schedule-section" id="schedule-december">
+  <div class="reve-schedule-header">
+    <div class="reve-schedule-brand">
+      <div class="reve-stamp">礼</div>
+      <div>
+        <p class="reve-kicker">RÊVE DOJO — 大人のテーマ別教室 / 個人レッスン</p>
+        <h3 class="reve-title">【12月】礼武卓球道場（葛西）レッスン予定表<span class="reve-title-en">December Schedule</span></h3>
+      </div>
+    </div>
+    <div class="reve-legend">
+      <div class="reve-legend-item"><span class="reve-legend-box-class"></span><span>教室メニュー</span></div>
+      <div class="reve-legend-item"><span class="reve-legend-box-private"></span><span>個人レッスンのみ</span></div>
+    </div>
+  </div>
+  <div class="reve-calendar-wrap">
+    <table class="reve-calendar-table">
+      <thead>
+        <tr><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th class="sat">土</th><th class="sun">日</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="reve-cell is-empty"></div></td>
+          <td><div class="reve-cell is-class"><div class="reve-cell-date">1</div><div class="reve-cell-coach">堀</div><div class="reve-cell-menu">続ける練習</div></div></td>
+          <td><div class="reve-cell is-class"><div class="reve-cell-date">2</div><div class="reve-cell-coach">原田監督・堀</div><div class="reve-cell-menu">台上技術</div></div></td>
+          <td><div class="reve-cell is-class"><div class="reve-cell-date">3</div><div class="reve-cell-coach">原田監督・堀</div><div class="reve-cell-menu">フォア強化</div></div></td>
+          <td><div class="reve-cell is-class"><div class="reve-cell-date">4</div><div class="reve-cell-coach">原田監督</div><div class="reve-cell-menu">判断練習</div></div></td>
+          <td><div class="reve-cell is-private"><div class="reve-cell-date sat">5</div><div class="reve-cell-coach"></div><div class="reve-cell-menu">個人レッスン</div></div></td>
+          <td><div class="reve-cell is-class"><div class="reve-cell-date sun">6</div><div class="reve-cell-coach">原田奈</div><div class="reve-cell-menu">異質対策</div></div></td>
+        </tr>
+        <tr>
+          <td><div class="reve-cell is-private"><div class="reve-cell-date">7</div><div class="reve-cell-coach"></div><div class="reve-cell-menu">個人レッスン</div></div></td>
+          <td><div class="reve-cell is-class"><div class="reve-cell-date">8</div><div class="reve-cell-coach">原田監督</div><div class="reve-cell-menu">サーブ</div></div></td>
+          <td><div class="reve-cell is-class"><div class="reve-cell-date">9</div><div class="reve-cell-coach">堀・大久保</div><div class="reve-cell-menu">切り替え</div></div></td>
+          <td><div class="reve-cell is-class"><div class="reve-cell-date">10</div><div class="reve-cell-coach">原田監督・堀</div><div class="reve-cell-menu">ブロック</div></div></td>
+          <td><div class="reve-cell is-class"><div class="reve-cell-date">11</div><div class="reve-cell-coach">原田監督</div><div class="reve-cell-menu">バック強化</div></div></td>
+          <td><div class="reve-cell is-private"><div class="reve-cell-date sat">12</div><div class="reve-cell-coach"></div><div class="reve-cell-menu">個人レッスン</div></div></td>
+          <td><div class="reve-cell is-class"><div class="reve-cell-date sun">13</div><div class="reve-cell-coach">原田奈</div><div class="reve-cell-menu">ツッツキ＆<br>ドライブ</div></div></td>
+        </tr>
+        <tr>
+          <td><div class="reve-cell is-private"><div class="reve-cell-date">14</div><div class="reve-cell-coach"></div><div class="reve-cell-menu">個人レッスン</div></div></td>
+          <td><div class="reve-cell is-class"><div class="reve-cell-date">15</div><div class="reve-cell-coach">原田監督</div><div class="reve-cell-menu">ツッツキ</div></div></td>
+          <td><div class="reve-cell is-class"><div class="reve-cell-date">16</div><div class="reve-cell-coach">堀・大久保</div><div class="reve-cell-menu">続ける練習</div></div></td>
+          <td><div class="reve-cell is-class"><div class="reve-cell-date">17</div><div class="reve-cell-coach">原田監督・堀</div><div class="reve-cell-menu">レシーブ強化</div></div></td>
+          <td><div class="reve-cell is-class"><div class="reve-cell-date">18</div><div class="reve-cell-coach">原田監督</div><div class="reve-cell-menu">回転をつくる<br>練習</div></div></td>
+          <td><div class="reve-cell is-private"><div class="reve-cell-date sat">19</div><div class="reve-cell-coach"></div><div class="reve-cell-menu">個人レッスン</div></div></td>
+          <td><div class="reve-cell is-class"><div class="reve-cell-date sun">20</div><div class="reve-cell-coach">原田奈</div><div class="reve-cell-menu">コースを突く<br>練習</div></div></td>
+        </tr>
+        <tr>
+          <td><div class="reve-cell is-private"><div class="reve-cell-date">21</div><div class="reve-cell-coach"></div><div class="reve-cell-menu">個人レッスン</div></div></td>
+          <td><div class="reve-cell is-class"><div class="reve-cell-date">22</div><div class="reve-cell-coach">原田監督</div><div class="reve-cell-menu">バック強化</div></div></td>
+          <td><div class="reve-cell is-class"><div class="reve-cell-date">23</div><div class="reve-cell-coach">堀・大久保</div><div class="reve-cell-menu">ブロック</div></div></td>
+          <td><div class="reve-cell is-class"><div class="reve-cell-date">24</div><div class="reve-cell-coach">原田監督・堀</div><div class="reve-cell-menu">切り替え</div></div></td>
+          <td><div class="reve-cell is-class"><div class="reve-cell-date">25</div><div class="reve-cell-coach">原田監督</div><div class="reve-cell-menu">台上技術</div></div></td>
+          <td><div class="reve-cell is-private"><div class="reve-cell-date sat">26</div><div class="reve-cell-coach"></div><div class="reve-cell-menu">個人レッスン</div></div></td>
+          <td><div class="reve-cell is-class"><div class="reve-cell-date sun">27</div><div class="reve-cell-coach">原田奈</div><div class="reve-cell-menu">異質対策</div></div></td>
+        </tr>
+        <tr>
+          <td><div class="reve-cell is-empty"><div class="reve-cell-date holiday-red">28</div><div class="reve-cell-coach"></div><div class="reve-cell-menu"></div></div></td>
+          <td colspan="6">
+            <div style="display:grid; grid-template-columns: repeat(6, 1fr); border-bottom: 1px dotted #e2e8f0;">
+              <div class="reve-cell-date" style="border-right:1px solid var(--reve-border); border-bottom:none;">29</div>
+              <div class="reve-cell-date" style="border-right:1px solid var(--reve-border); border-bottom:none;">30</div>
+              <div class="reve-cell-date" style="border-right:1px solid var(--reve-border); border-bottom:none;">31</div>
+              <div class="reve-cell-date" style="border-right:1px solid var(--reve-border); border-bottom:none;">&nbsp;</div>
+              <div class="reve-cell-date" style="border-right:1px solid var(--reve-border); border-bottom:none;">&nbsp;</div>
+              <div class="reve-cell-date" style="border-bottom:none;">&nbsp;</div>
+            </div>
+            <div class="reve-holiday-banner">12月29日〜1月3日 年末年始休み</div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="reve-schedule-footer">
+    <div class="reve-note-box">※教室の担当コーチは変更になる場合がございます。予めご了承ください。</div>
+    <div class="reve-dojo-meta">RÊVE DOJO / 礼武卓球道場（葛西）</div>
+  </div>
+</div>
     </div>
   </div>
 </section>
