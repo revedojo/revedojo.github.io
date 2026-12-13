@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /_i18n/
+
+Sitemap: https://revedojo.net/sitemap.xml

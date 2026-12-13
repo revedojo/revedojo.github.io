@@ -8,6 +8,7 @@ are written to <out>/<lang>/.
 """
 import re, sys, os, glob
 from seg import JP
+import seo
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LANGS = ['ja', 'en', 'zh', 'ko']
@@ -139,6 +140,17 @@ SITES = {
     'bst': dict(src='/home/claude/bst_site', pages=['index.html'], tr=['tr_bst.txt'], base='https://backspin-tokyo.com/'),
 }
 
+def apply_seo(html, site, lang, page, base):
+    m = re.search(r'<meta name="description" content="([^"]*)"\s*/?>', html)
+    title, desc, tags = seo.head(site, lang, page, base, m.group(1) if m else None)
+    html = re.sub(r'<title>.*?</title>', '<title>' + seo.esc(title) + '</title>', html, count=1, flags=re.S)
+    dtag = f'<meta name="description" content="{seo.esc(desc)}">'
+    if m:
+        html = html.replace(m.group(0), dtag, 1)
+    else:
+        html = html.replace('</title>', '</title>\n  ' + dtag, 1)
+    return html.replace('</head>', tags + '\n</head>', 1)
+
 def build(site, out):
     cfg = SITES[site]
     tr = load(cfg['tr'])
@@ -150,10 +162,13 @@ def build(site, out):
             html = src if lang == 'ja' else translate(src, tr, lang, miss)
             html = localize(html, lang, site)
             html = insert_switcher(html, lang, page, site, cfg['base'])
+            html = apply_seo(html, site, lang, page, cfg['base'])
             d = out if lang == 'ja' else os.path.join(out, lang)
             os.makedirs(d, exist_ok=True)
             open(os.path.join(d, page), 'w', encoding='utf-8').write(html)
             if miss: missing.setdefault(lang, set()).update(miss)
+    open(os.path.join(out, 'sitemap.xml'), 'w').write(seo.sitemap(cfg['base'], cfg['pages'], LANGS, HTML_LANG))
+    open(os.path.join(out, 'robots.txt'), 'w').write(f"User-agent: *\nDisallow: /_i18n/\n\nSitemap: {cfg['base']}sitemap.xml\n")
     return missing
 
 if __name__ == '__main__':
