@@ -60,3 +60,8 @@
 .rk-set{margin:12px 0 0;padding:4px 12px;background:var(--beniB);color:#fff;font-size:13px;font-weight:500;letter-spacing:.04em}
 
 .prod-img.rk-img{aspect-ratio:4/3}.prod-img.rk-img img{object-fit:cover}
+
+.rk-opt{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);margin-top:clamp(20px,3vw,40px)}
+.prod-img.rk-img-tall{aspect-ratio:auto}.prod-img.rk-img-tall img{object-fit:contain;height:auto}
+.rk-soon{margin:14px 0 0;padding:10px 14px;border:1px solid var(--ink);font-size:14px;font-weight:500}
+@media(max-width:760px){.rk-opt{grid-template-columns:1fr}}
