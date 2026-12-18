@@ -384,16 +384,19 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 const cf=document.getElementById('contactForm'),cfBtn=document.getElementById('cfBtn'),cfStatus=document.getElementById('cfStatus');
 const $n=document.getElementById('cfName'),$e=document.getElementById('cfEmail'),$m=document.getElementById('cfMsg'),$h=cf.querySelector('.hp');
 const setStatus=(t,c)=>{cfStatus.textContent=t;cfStatus.className='cstatus'+(c?' '+c:'')};
+const CF_BLOCK='suits.co.jp,canal-ai.com,nocosell.com,nextdeal.co.jp,orangejacket.co.jp,shuuumatu-worker.jp,突然のご連絡失礼いたします,突然のご連絡失礼します,ご担当者様'.split(',');
 cf.addEventListener('submit',async e=>{
   e.preventDefault();
   const fields=[...cf.querySelectorAll('input[required],textarea[required]')];
   let bad=null;
   fields.forEach(f=>{const ok=f.value.trim()!==''&&f.checkValidity();f.setAttribute('aria-invalid',!ok);if(!ok&&!bad)bad=f});
   if(bad){setStatus(bad.type==='email'&&bad.value.trim()?'请确认邮箱地址格式。':'有未填写的项目。','err');bad.focus();return}
+  const cfAll=($n.value+' '+$e.value+' '+$m.value).toLowerCase();
+  if($h.value||CF_BLOCK.some(w=>cfAll.includes(w.toLowerCase()))){cf.reset();setStatus('已发送。感谢您的咨询，我们确认内容后会尽快回复。','ok');return}
   cfBtn.disabled=true;cfBtn.textContent='发送中…';setStatus('');
   try{
     const res=await fetch('https://formsubmit.co/ajax/4cd6dfe65ff4767840a0287a1e655c4c',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({'お名前':$n.value.trim(),'メールアドレス':$e.value.trim(),'お問い合わせ内容':$m.value.trim(),_replyto:$e.value.trim(),_subject:'【礼武道場HP】お問い合わせ：'+$n.value.trim()+' 様',_template:'table',_honey:$h.value,_blacklist:'suits.co.jp,canal-ai.com,nocosell.com,nextdeal.co.jp,orangejacket.co.jp,shuuumatu-worker.jp,突然のご連絡失礼いたします,突然のご連絡失礼します,ご担当者様'})});
+      body:JSON.stringify({'お名前':$n.value.trim(),'メールアドレス':$e.value.trim(),'お問い合わせ内容':$m.value.trim(),_replyto:$e.value.trim(),_subject:'【礼武道場HP】お問い合わせ：'+$n.value.trim()+' 様',_template:'table',_honey:$h.value,_blacklist:CF_BLOCK.join(',')})});
     const data=await res.json().catch(()=>({}));
     if(!res.ok||String(data.success)==='false')throw new Error(data.message||res.status);
     cf.reset();setStatus('已发送。感谢您的咨询，我们确认内容后会尽快回复。','ok');
