@@ -543,11 +543,10 @@ cf.addEventListener('submit',async e=>{
   let bad=null;
   fields.forEach(f=>{const ok=f.value.trim()!==''&&f.checkValidity();f.setAttribute('aria-invalid',!ok);if(!ok&&!bad)bad=f});
   if(bad){setStatus(bad.type==='email'&&bad.value.trim()?'メールアドレスの形式をご確認ください。':'未入力の項目があります。','err');bad.focus();return}
-  if($h.value){return}
   cfBtn.disabled=true;cfBtn.textContent='送信中…';setStatus('');
   try{
-    const res=await fetch('https://formsubmit.co/ajax/revedojo@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({'お名前':$n.value.trim(),'メールアドレス':$e.value.trim(),'お問い合わせ内容':$m.value.trim(),_replyto:$e.value.trim(),_subject:'【礼武道場HP】お問い合わせ：'+$n.value.trim()+' 様',_template:'table'})});
+    const res=await fetch('https://formsubmit.co/ajax/4cd6dfe65ff4767840a0287a1e655c4c',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({'お名前':$n.value.trim(),'メールアドレス':$e.value.trim(),'お問い合わせ内容':$m.value.trim(),_replyto:$e.value.trim(),_subject:'【礼武道場HP】お問い合わせ：'+$n.value.trim()+' 様',_template:'table',_honey:$h.value,_blacklist:'suits.co.jp,canal-ai.com,nocosell.com,nextdeal.co.jp,orangejacket.co.jp,shuuumatu-worker.jp,突然のご連絡失礼いたします,突然のご連絡失礼します,ご担当者様'})});
     const data=await res.json().catch(()=>({}));
     if(!res.ok||String(data.success)==='false')throw new Error(data.message||res.status);
     cf.reset();setStatus('送信しました。お問い合わせありがとうございます。内容を確認のうえ、ご返信いたします。','ok');
