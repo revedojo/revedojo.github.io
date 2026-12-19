@@ -1,0 +1,110 @@
+{
+ "updated": "2026-12-19T14:01:50+09:00",
+ "items": {
+  "https://buy.stripe.com/14A3cv71t9y42v7bAP18c09": {
+   "color": "black",
+   "size": "L",
+   "left": 2,
+   "limit": 2,
+   "sold": 0
+  },
+  "https://buy.stripe.com/28E5kDetVcKgedP20f18c0c": {
+   "color": "purple",
+   "size": "160",
+   "left": 2,
+   "limit": 2,
+   "sold": 0
+  },
+  "https://buy.stripe.com/5kQdR9adFdOkb1D8oD18c05": {
+   "color": "black",
+   "size": "150",
+   "left": 4,
+   "limit": 4,
+   "sold": 0
+  },
+  "https://buy.stripe.com/6oUeVd99B25CglX5cr18c0f": {
+   "color": "pink",
+   "size": "S",
+   "left": 1,
+   "limit": 1,
+   "sold": 0
+  },
+  "https://buy.stripe.com/7sY7sLbhJaC8d9LdIX18c0e": {
+   "color": "pink",
+   "size": "160",
+   "left": 2,
+   "limit": 2,
+   "sold": 0
+  },
+  "https://buy.stripe.com/8x2aEX4Tl9y40mZ9sH18c0b": {
+   "color": "purple",
+   "size": "150",
+   "left": 2,
+   "limit": 2,
+   "sold": 0
+  },
+  "https://buy.stripe.com/aFabJ1clN7pW7Pr6gv18c07": {
+   "color": "black",
+   "size": "S",
+   "left": 4,
+   "limit": 4,
+   "sold": 0
+  },
+  "https://buy.stripe.com/aFadR9gC35hO8TvbAP18c06": {
+   "color": "black",
+   "size": "160",
+   "left": 4,
+   "limit": 4,
+   "sold": 0
+  },
+  "https://buy.stripe.com/bJe5kD99B5hO1r35cr18c0h": {
+   "color": "pink",
+   "size": "L",
+   "left": 2,
+   "limit": 2,
+   "sold": 0
+  },
+  "https://buy.stripe.com/bJecN50D5dOk0mZ5cr18c04": {
+   "color": "navy",
+   "size": "L",
+   "left": 1,
+   "limit": 1,
+   "sold": 0
+  },
+  "https://buy.stripe.com/cNibJ10D59y4edP20f18c0d": {
+   "color": "pink",
+   "size": "150",
+   "left": 1,
+   "limit": 1,
+   "sold": 0
+  },
+  "https://buy.stripe.com/dRmaEX2LdfWs9XzcET18c03": {
+   "color": "navy",
+   "size": "160",
+   "left": 4,
+   "limit": 4,
+   "sold": 0
+  },
+  "https://buy.stripe.com/dRmfZh0D55hOedP5cr18c0a": {
+   "color": "purple",
+   "size": "140",
+   "left": 7,
+   "limit": 7,
+   "sold": 0
+  },
+  "https://buy.stripe.com/eVq4gz1H925CedP48n18c08": {
+   "color": "black",
+   "size": "M",
+   "left": 3,
+   "limit": 3,
+   "sold": 0
+  },
+  "https://buy.stripe.com/eVq8wP1H96lS7PreN118c0g": {
+   "color": "pink",
+   "size": "M",
+   "left": 2,
+   "limit": 2,
+   "sold": 0
+  }
+ }
+}
