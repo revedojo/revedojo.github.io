@@ -42,6 +42,7 @@
     box-sizing: border-box;
     border: 1px solid var(--reve-border);
   }
+  html.sw-new .reve-schedule-section.sw-post { display: block; }
   .reve-schedule-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; padding-bottom: 20px; border-bottom: 2px solid var(--reve-navy); margin-bottom: 24px; }
   .reve-schedule-brand { display: flex; align-items: center; gap: 14px; }
   .reve-stamp { width: 44px; height: 44px; background-color: var(--reve-crimson); color: #ffffff; font-family: var(--reve-serif); font-weight: 700; font-size: 22px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
@@ -108,7 +109,7 @@
     <nav class="main" aria-label="メインメニュー">
       <a href="#philosophy">理念</a>
       <a href="#programs">コース・料金</a>
-      <a href="#schedule-december">今月の教室メニュー</a>
+      <a href="#schedule">今月の教室メニュー</a>
       <a href="#trial">体験・見学</a>
       <a href="#coaches">指導陣</a>
       <a href="results.html">大会実績</a>
@@ -127,7 +128,7 @@
   <nav id="drawer" aria-label="モバイルメニュー">
     <a href="#philosophy">理念<span>Philosophy</span></a>
     <a href="#programs">コース・料金<span>Programs</span></a>
-    <a href="#schedule-december">今月の教室メニュー<span>Schedule</span></a>
+    <a href="#schedule">今月の教室メニュー<span>Schedule</span></a>
     <a href="#trial">体験・見学<span>First Visit</span></a>
     <a href="#founder">代表 原田隆雅<span>Founder</span></a>
     <a href="#coaches">指導陣<span>Coaches</span></a>
@@ -250,7 +251,8 @@
           <figcaption>スマートフォンのカメラで読み取ると、友だち追加の画面が開きます。<br><a href="https://lin.ee/5Swec1q" target="_blank" rel="noopener noreferrer">読み取れない方はこちら（LINEの友だち追加ページ）</a></figcaption>
         </figure>
       </div>
-<div class="reve-schedule-section" id="schedule-december">
+<div id="schedule">
+<div class="reve-schedule-section sw-pre" id="schedule-december">
   <div class="reve-schedule-header">
     <div class="reve-schedule-brand">
       <div class="reve-stamp">礼</div>
@@ -327,6 +329,85 @@
     <div class="reve-note-box">※教室の担当コーチは変更になる場合がございます。予めご了承ください。</div>
     <div class="reve-dojo-meta">RÊVE DOJO / 礼武卓球道場（葛西）</div>
   </div>
+</div>
+<div class="reve-schedule-section sw-post" id="schedule-january">
+  <div class="reve-schedule-header">
+    <div class="reve-schedule-brand">
+      <div class="reve-stamp">礼</div>
+      <div>
+        <p class="reve-kicker">RÊVE DOJO — 大人のテーマ別教室 / 個人レッスン</p>
+        <h3 class="reve-title">【1月】礼武卓球道場（葛西）レッスン予定表<span class="reve-title-en">January Schedule</span></h3>
+      </div>
+    </div>
+    <div class="reve-legend">
+      <div class="reve-legend-item"><span class="reve-legend-box-class"></span><span>教室メニュー</span></div>
+      <div class="reve-legend-item"><span class="reve-legend-box-private"></span><span>個人レッスンのみ</span></div>
+    </div>
+  </div>
+  <div class="reve-calendar-wrap">
+    <table class="reve-calendar-table">
+      <thead>
+        <tr><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th class="sat">土</th><th class="sun">日</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="reve-cell is-empty"></div></td>
+          <td><div class="reve-cell is-empty"></div></td>
+          <td><div class="reve-cell is-empty"></div></td>
+          <td><div class="reve-cell is-empty"></div></td>
+          <td colspan="3">
+            <div style="display:grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px dotted #e2e8f0;">
+              <div class="reve-cell-date" style="border-right:1px solid var(--reve-border); border-bottom:none;">1</div>
+              <div class="reve-cell-date sat" style="border-right:1px solid var(--reve-border); border-bottom:none;">2</div>
+              <div class="reve-cell-date sun" style="border-bottom:none;">3</div>
+            </div>
+            <div class="reve-holiday-banner">12月29日〜1月3日 年末年始休み</div>
+          </td>
+        </tr>
+        <tr>
+          <td><div class="reve-cell is-private"><div class="reve-cell-date">4</div><div class="reve-cell-coach"></div><div class="reve-cell-menu">個人レッスン</div></div></td>
+          <td><div class="reve-cell is-class"><div class="reve-cell-date">5</div><div class="reve-cell-coach">原田監督</div><div class="reve-cell-menu">フォア強化</div></div></td>
+          <td><div class="reve-cell is-class"><div class="reve-cell-date">6</div><div class="reve-cell-coach">堀・大久保</div><div class="reve-cell-menu">バック強化</div></div></td>
+          <td><div class="reve-cell is-class"><div class="reve-cell-date">7</div><div class="reve-cell-coach">原田監督・堀</div><div class="reve-cell-menu">レシーブ強化</div></div></td>
+          <td><div class="reve-cell is-class"><div class="reve-cell-date">8</div><div class="reve-cell-coach">原田監督</div><div class="reve-cell-menu">判断練習</div></div></td>
+          <td><div class="reve-cell is-private"><div class="reve-cell-date sat">9</div><div class="reve-cell-coach"></div><div class="reve-cell-menu">個人レッスン</div></div></td>
+          <td><div class="reve-cell is-class"><div class="reve-cell-date sun">10</div><div class="reve-cell-coach">原田奈津子</div><div class="reve-cell-menu">異質対策</div></div></td>
+        </tr>
+        <tr>
+          <td><div class="reve-cell is-private"><div class="reve-cell-date holiday-red">11</div><div class="reve-cell-coach"></div><div class="reve-cell-menu">個人レッスン</div></div></td>
+          <td><div class="reve-cell is-class"><div class="reve-cell-date">12</div><div class="reve-cell-coach">原田監督</div><div class="reve-cell-menu">サーブ</div></div></td>
+          <td><div class="reve-cell is-class"><div class="reve-cell-date">13</div><div class="reve-cell-coach">堀・大久保</div><div class="reve-cell-menu">続ける練習</div></div></td>
+          <td><div class="reve-cell is-class"><div class="reve-cell-date">14</div><div class="reve-cell-coach">原田監督・堀</div><div class="reve-cell-menu">コースを突く<br>練習</div></div></td>
+          <td><div class="reve-cell is-class"><div class="reve-cell-date">15</div><div class="reve-cell-coach">原田監督</div><div class="reve-cell-menu">台上技術</div></div></td>
+          <td><div class="reve-cell is-private"><div class="reve-cell-date sat">16</div><div class="reve-cell-coach"></div><div class="reve-cell-menu">個人レッスン</div></div></td>
+          <td><div class="reve-cell is-class"><div class="reve-cell-date sun">17</div><div class="reve-cell-coach">原田奈津子</div><div class="reve-cell-menu">フォア強化</div></div></td>
+        </tr>
+        <tr>
+          <td><div class="reve-cell is-private"><div class="reve-cell-date">18</div><div class="reve-cell-coach"></div><div class="reve-cell-menu">個人レッスン</div></div></td>
+          <td><div class="reve-cell is-class"><div class="reve-cell-date">19</div><div class="reve-cell-coach">原田監督</div><div class="reve-cell-menu">ツッツキ</div></div></td>
+          <td><div class="reve-cell is-class"><div class="reve-cell-date">20</div><div class="reve-cell-coach">堀・大久保</div><div class="reve-cell-menu">切り替え</div></div></td>
+          <td><div class="reve-cell is-class"><div class="reve-cell-date">21</div><div class="reve-cell-coach">原田監督・堀</div><div class="reve-cell-menu">回転をつくる<br>練習</div></div></td>
+          <td><div class="reve-cell is-class"><div class="reve-cell-date">22</div><div class="reve-cell-coach">原田監督</div><div class="reve-cell-menu">バック強化</div></div></td>
+          <td><div class="reve-cell is-private"><div class="reve-cell-date sat">23</div><div class="reve-cell-coach"></div><div class="reve-cell-menu">個人レッスン</div></div></td>
+          <td><div class="reve-cell is-class"><div class="reve-cell-date sun">24</div><div class="reve-cell-coach">原田奈津子</div><div class="reve-cell-menu">異質対策</div></div></td>
+        </tr>
+        <tr>
+          <td><div class="reve-cell is-private"><div class="reve-cell-date">25</div><div class="reve-cell-coach"></div><div class="reve-cell-menu">個人レッスン</div></div></td>
+          <td><div class="reve-cell is-class"><div class="reve-cell-date">26</div><div class="reve-cell-coach">原田監督</div><div class="reve-cell-menu">続ける練習</div></div></td>
+          <td><div class="reve-cell is-class"><div class="reve-cell-date">27</div><div class="reve-cell-coach">堀・大久保</div><div class="reve-cell-menu">ブロック</div></div></td>
+          <td><div class="reve-cell is-class"><div class="reve-cell-date">28</div><div class="reve-cell-coach">原田監督・堀</div><div class="reve-cell-menu">レシーブ強化</div></div></td>
+          <td><div class="reve-cell is-class"><div class="reve-cell-date">29</div><div class="reve-cell-coach">原田監督</div><div class="reve-cell-menu">サーブ</div></div></td>
+          <td><div class="reve-cell is-private"><div class="reve-cell-date sat">30</div><div class="reve-cell-coach"></div><div class="reve-cell-menu">個人レッスン</div></div></td>
+          <td><div class="reve-cell is-class"><div class="reve-cell-date sun">31</div><div class="reve-cell-coach">原田奈津子</div><div class="reve-cell-menu">ツッツキ＆<br>ドライブ</div></div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="reve-schedule-footer">
+    <div class="reve-note-box">※教室の担当コーチは変更になる場合がございます。予めご了承ください。</div>
+    <div class="reve-dojo-meta">RÊVE DOJO / 礼武卓球道場（葛西）</div>
+  </div>
+</div>
 </div>
     </div>
   </div>
