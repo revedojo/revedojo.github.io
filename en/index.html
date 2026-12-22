@@ -314,6 +314,7 @@
         <label for="cfMsg">Message <span class="req">Required</span></label>
         <textarea id="cfMsg" name="message" rows="7" required placeholder="Example: My child is in 3rd grade and would like a junior academy trial."></textarea>
       </div>
+      <p class="muted" style="margin:0;font-size:14px">We do not accept sales, solicitation or advertising messages through this form.</p>
       <button type="submit" class="btn btn-red" id="cfBtn">Send</button>
       <p id="cfStatus" class="cstatus" role="status" aria-live="polite"></p>
     </form>
@@ -384,7 +385,7 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 const cf=document.getElementById('contactForm'),cfBtn=document.getElementById('cfBtn'),cfStatus=document.getElementById('cfStatus');
 const $n=document.getElementById('cfName'),$e=document.getElementById('cfEmail'),$m=document.getElementById('cfMsg'),$h=cf.querySelector('.hp');
 const setStatus=(t,c)=>{cfStatus.textContent=t;cfStatus.className='cstatus'+(c?' '+c:'')};
-const CF_BLOCK='suits.co.jp,canal-ai.com,nocosell.com,nextdeal.co.jp,orangejacket.co.jp,shuuumatu-worker.jp,突然のご連絡失礼いたします,突然のご連絡失礼します,ご担当者様'.split(',');
+const CF_BLOCK='suits.co.jp,canal-ai.com,nocosell.com,nextdeal.co.jp,orangejacket.co.jp,shuuumatu-worker.jp'.split(',');
 cf.addEventListener('submit',async e=>{
   e.preventDefault();
   const fields=[...cf.querySelectorAll('input[required],textarea[required]')];
@@ -392,7 +393,7 @@ cf.addEventListener('submit',async e=>{
   fields.forEach(f=>{const ok=f.value.trim()!==''&&f.checkValidity();f.setAttribute('aria-invalid',!ok);if(!ok&&!bad)bad=f});
   if(bad){setStatus(bad.type==='email'&&bad.value.trim()?'Please check the email address format.':'Please fill in all required fields.','err');bad.focus();return}
   const cfAll=($n.value+' '+$e.value+' '+$m.value).toLowerCase();
-  if($h.value||CF_BLOCK.some(w=>cfAll.includes(w.toLowerCase()))){cf.reset();setStatus('Sent. Thank you for your message. We will read it and get back to you.','ok');return}
+  if($h.value||CF_BLOCK.some(w=>cfAll.includes(w.toLowerCase()))){setStatus('Your message could not be sent. Please call us at 070-8958-5090 (10:00–18:00).','err');return}
   cfBtn.disabled=true;cfBtn.textContent='Sending…';setStatus('');
   try{
     const res=await fetch('https://formsubmit.co/ajax/4cd6dfe65ff4767840a0287a1e655c4c',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},

@@ -548,6 +548,7 @@
         <label for="cfMsg">お問い合わせ内容 <span class="req">必須</span></label>
         <textarea id="cfMsg" name="message" rows="7" required placeholder="例：小学3年生の子どもがジュニア教室の体験を希望しています。"></textarea>
       </div>
+      <p class="muted" style="margin:0;font-size:14px">営業・勧誘・広告のご連絡は、このフォームではお受けしていません。</p>
       <button type="submit" class="btn btn-red" id="cfBtn">送信する</button>
       <p id="cfStatus" class="cstatus" role="status" aria-live="polite"></p>
     </form>
@@ -618,7 +619,7 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 const cf=document.getElementById('contactForm'),cfBtn=document.getElementById('cfBtn'),cfStatus=document.getElementById('cfStatus');
 const $n=document.getElementById('cfName'),$e=document.getElementById('cfEmail'),$m=document.getElementById('cfMsg'),$h=cf.querySelector('.hp');
 const setStatus=(t,c)=>{cfStatus.textContent=t;cfStatus.className='cstatus'+(c?' '+c:'')};
-const CF_BLOCK='suits.co.jp,canal-ai.com,nocosell.com,nextdeal.co.jp,orangejacket.co.jp,shuuumatu-worker.jp,突然のご連絡失礼いたします,突然のご連絡失礼します,ご担当者様'.split(',');
+const CF_BLOCK='suits.co.jp,canal-ai.com,nocosell.com,nextdeal.co.jp,orangejacket.co.jp,shuuumatu-worker.jp'.split(',');
 cf.addEventListener('submit',async e=>{
   e.preventDefault();
   const fields=[...cf.querySelectorAll('input[required],textarea[required]')];
@@ -626,7 +627,7 @@ cf.addEventListener('submit',async e=>{
   fields.forEach(f=>{const ok=f.value.trim()!==''&&f.checkValidity();f.setAttribute('aria-invalid',!ok);if(!ok&&!bad)bad=f});
   if(bad){setStatus(bad.type==='email'&&bad.value.trim()?'メールアドレスの形式をご確認ください。':'未入力の項目があります。','err');bad.focus();return}
   const cfAll=($n.value+' '+$e.value+' '+$m.value).toLowerCase();
-  if($h.value||CF_BLOCK.some(w=>cfAll.includes(w.toLowerCase()))){cf.reset();setStatus('送信しました。お問い合わせありがとうございます。内容を確認のうえ、ご返信いたします。','ok');return}
+  if($h.value||CF_BLOCK.some(w=>cfAll.includes(w.toLowerCase()))){setStatus('送信できませんでした。お手数ですが、070-8958-5090（10:00〜18:00）までお電話ください。','err');return}
   cfBtn.disabled=true;cfBtn.textContent='送信中…';setStatus('');
   try{
     const res=await fetch('https://formsubmit.co/ajax/4cd6dfe65ff4767840a0287a1e655c4c',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
