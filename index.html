@@ -619,6 +619,7 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 const cf=document.getElementById('contactForm'),cfBtn=document.getElementById('cfBtn'),cfStatus=document.getElementById('cfStatus');
 const $n=document.getElementById('cfName'),$e=document.getElementById('cfEmail'),$m=document.getElementById('cfMsg'),$h=cf.querySelector('.hp');
 const setStatus=(t,c)=>{cfStatus.textContent=t;cfStatus.className='cstatus'+(c?' '+c:'')};
+let cfId='',cfSent='';
 const CF_BLOCK='suits.co.jp,canal-ai.com,nocosell.com,nextdeal.co.jp,orangejacket.co.jp,shuuumatu-worker.jp'.split(',');
 cf.addEventListener('submit',async e=>{
   e.preventDefault();
@@ -629,13 +630,15 @@ cf.addEventListener('submit',async e=>{
   const cfAll=($n.value+' '+$e.value+' '+$m.value).toLowerCase();
   if($h.value||CF_BLOCK.some(w=>cfAll.includes(w.toLowerCase()))){setStatus('送信できませんでした。お手数ですが、070-8958-5090（10:00〜18:00）までお電話ください。','err');return}
   cfBtn.disabled=true;cfBtn.textContent='送信中…';setStatus('1分ほどかかることがあります。このままお待ちください。');
+  const cfKey=JSON.stringify([$n.value,$e.value,$m.value]);
+  if(cfKey!==cfSent){cfSent=cfKey;cfId=Date.now().toString(36)+Math.random().toString(36).slice(2)}
   const cfAbort=new AbortController(),cfTimer=setTimeout(()=>cfAbort.abort(),60000);
   try{
-    const res=await fetch('https://formsubmit.co/ajax/4cd6dfe65ff4767840a0287a1e655c4c',{method:'POST',signal:cfAbort.signal,headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({'お名前':$n.value.trim(),'メールアドレス':$e.value.trim(),'お問い合わせ内容':$m.value.trim(),_replyto:$e.value.trim(),_subject:'【礼武道場HP】お問い合わせ：'+$n.value.trim()+' 様',_template:'table',_honey:$h.value,_blacklist:CF_BLOCK.join(',')})});
+    const res=await fetch('https://script.google.com/macros/s/AKfycbywpS989_99Pt6hRbCLdrraUzkawux8XqwmDoid_ag9ywrHBPFOkfEa3hNL17sD6_1i/exec',{method:'POST',signal:cfAbort.signal,headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify({name:$n.value.trim(),email:$e.value.trim(),message:$m.value.trim(),page:location.href.split('#')[0],id:cfId,honey:$h.value})});
     const data=await res.json().catch(err=>{if(cfAbort.signal.aborted)throw err;return {}});
-    if(!res.ok||String(data.success)==='false')throw new Error(data.message||res.status);
-    cf.reset();setStatus('送信しました。お問い合わせありがとうございます。内容を確認のうえ、ご返信いたします。','ok');
+    if(!res.ok||data.ok!==true)throw new Error(data.error||res.status);
+    cf.reset();cfSent='';setStatus('送信しました。お問い合わせありがとうございます。内容を確認のうえ、ご返信いたします。','ok');
   }catch(err){
     setStatus(cfAbort.signal.aborted?'送信を確認できませんでした。届いている場合もありますが、お急ぎの方は revedojo@gmail.com へ直接メールいただくか、070-8958-5090（10:00〜18:00）までお電話ください。':'送信できませんでした。お手数ですが、revedojo@gmail.com へ直接メールいただくか、070-8958-5090 までお電話ください。','err');
   }finally{clearTimeout(cfTimer);cfBtn.disabled=false;cfBtn.textContent='送信する'}
