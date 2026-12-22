@@ -28,3 +28,6 @@
 .bg-links a:not(.btn){color:var(--ink);text-underline-offset:5px}
 @media(max-width:900px){.bg-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.bg-shots{grid-template-columns:minmax(0,320px);gap:24px}}
+.bg-shots.bg-one{grid-template-columns:minmax(0,340px)}
+.bg-col{display:grid;gap:16px;align-content:start}
+.bg-say{margin:0 14px;padding:16px 20px;border-radius:16px;background:#f8b83d;color:#12303a;font-size:16px;line-height:1.8;font-weight:500}
