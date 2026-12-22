@@ -394,16 +394,17 @@ cf.addEventListener('submit',async e=>{
   if(bad){setStatus(bad.type==='email'&&bad.value.trim()?'메일 주소 형식을 확인해 주세요.':'입력하지 않은 항목이 있습니다.','err');bad.focus();return}
   const cfAll=($n.value+' '+$e.value+' '+$m.value).toLowerCase();
   if($h.value||CF_BLOCK.some(w=>cfAll.includes(w.toLowerCase()))){setStatus('전송하지 못했습니다. 번거로우시겠지만 070-8958-5090(10:00~18:00)으로 전화해 주세요.','err');return}
-  cfBtn.disabled=true;cfBtn.textContent='전송 중…';setStatus('');
+  cfBtn.disabled=true;cfBtn.textContent='전송 중…';setStatus('1분 정도 걸릴 수 있습니다. 이 페이지를 닫지 말고 기다려 주세요.');
+  const cfAbort=new AbortController(),cfTimer=setTimeout(()=>cfAbort.abort(),60000);
   try{
-    const res=await fetch('https://formsubmit.co/ajax/4cd6dfe65ff4767840a0287a1e655c4c',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+    const res=await fetch('https://formsubmit.co/ajax/4cd6dfe65ff4767840a0287a1e655c4c',{method:'POST',signal:cfAbort.signal,headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify({'お名前':$n.value.trim(),'メールアドレス':$e.value.trim(),'お問い合わせ内容':$m.value.trim(),_replyto:$e.value.trim(),_subject:'【礼武道場HP】お問い合わせ：'+$n.value.trim()+' 様',_template:'table',_honey:$h.value,_blacklist:CF_BLOCK.join(',')})});
-    const data=await res.json().catch(()=>({}));
+    const data=await res.json().catch(err=>{if(cfAbort.signal.aborted)throw err;return {}});
     if(!res.ok||String(data.success)==='false')throw new Error(data.message||res.status);
     cf.reset();setStatus('전송되었습니다. 문의해 주셔서 감사합니다. 내용을 확인한 후 답장드리겠습니다.','ok');
   }catch(err){
-    setStatus('전송하지 못했습니다. 번거로우시겠지만 revedojo@gmail.com 으로 직접 메일을 보내시거나 070-8958-5090 으로 전화해 주세요.','err');
-  }finally{cfBtn.disabled=false;cfBtn.textContent='보내기'}
+    setStatus(cfAbort.signal.aborted?'전송 여부를 확인하지 못했습니다. 이미 도착했을 수도 있지만, 급하신 경우 revedojo@gmail.com으로 직접 메일을 보내시거나 070-8958-5090(10:00~18:00)으로 전화해 주세요.':'전송하지 못했습니다. 번거로우시겠지만 revedojo@gmail.com 으로 직접 메일을 보내시거나 070-8958-5090 으로 전화해 주세요.','err');
+  }finally{clearTimeout(cfTimer);cfBtn.disabled=false;cfBtn.textContent='보내기'}
 });
 const prefills={junior:'【주니어 교실 체험 희망(1시간 ¥1,100)】\n자녀 이름:\n학년·나이:\n탁구 경험: 없음 / 있음(  년)\n희망 일시:\n기타 질문:'};
 document.addEventListener('click',e=>{const a=e.target.closest('[data-prefill]');if(!a)return;

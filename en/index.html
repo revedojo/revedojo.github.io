@@ -394,16 +394,17 @@ cf.addEventListener('submit',async e=>{
   if(bad){setStatus(bad.type==='email'&&bad.value.trim()?'Please check the email address format.':'Please fill in all required fields.','err');bad.focus();return}
   const cfAll=($n.value+' '+$e.value+' '+$m.value).toLowerCase();
   if($h.value||CF_BLOCK.some(w=>cfAll.includes(w.toLowerCase()))){setStatus('Your message could not be sent. Please call us at 070-8958-5090 (10:00–18:00).','err');return}
-  cfBtn.disabled=true;cfBtn.textContent='Sending…';setStatus('');
+  cfBtn.disabled=true;cfBtn.textContent='Sending…';setStatus('This can take about a minute. Please keep this page open.');
+  const cfAbort=new AbortController(),cfTimer=setTimeout(()=>cfAbort.abort(),60000);
   try{
-    const res=await fetch('https://formsubmit.co/ajax/4cd6dfe65ff4767840a0287a1e655c4c',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+    const res=await fetch('https://formsubmit.co/ajax/4cd6dfe65ff4767840a0287a1e655c4c',{method:'POST',signal:cfAbort.signal,headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify({'お名前':$n.value.trim(),'メールアドレス':$e.value.trim(),'お問い合わせ内容':$m.value.trim(),_replyto:$e.value.trim(),_subject:'【礼武道場HP】お問い合わせ：'+$n.value.trim()+' 様',_template:'table',_honey:$h.value,_blacklist:CF_BLOCK.join(',')})});
-    const data=await res.json().catch(()=>({}));
+    const data=await res.json().catch(err=>{if(cfAbort.signal.aborted)throw err;return {}});
     if(!res.ok||String(data.success)==='false')throw new Error(data.message||res.status);
     cf.reset();setStatus('Sent. Thank you for your message. We will read it and get back to you.','ok');
   }catch(err){
-    setStatus('Your message could not be sent. Please email revedojo@gmail.com directly or call 070-8958-5090.','err');
-  }finally{cfBtn.disabled=false;cfBtn.textContent='Send'}
+    setStatus(cfAbort.signal.aborted?'We could not confirm that your message was sent. It may have reached us, but if it is urgent, please email revedojo@gmail.com directly or call 070-8958-5090 (10:00–18:00).':'Your message could not be sent. Please email revedojo@gmail.com directly or call 070-8958-5090.','err');
+  }finally{clearTimeout(cfTimer);cfBtn.disabled=false;cfBtn.textContent='Send'}
 });
 const prefills={junior:'[Junior academy trial request (1 hour, ¥1,100)]\nChild’s name:\nSchool grade / age:\nTable tennis experience: none / yes (  years)\nPreferred date and time:\nOther questions:'};
 document.addEventListener('click',e=>{const a=e.target.closest('[data-prefill]');if(!a)return;

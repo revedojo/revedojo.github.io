@@ -394,16 +394,17 @@ cf.addEventListener('submit',async e=>{
   if(bad){setStatus(bad.type==='email'&&bad.value.trim()?'请确认邮箱地址格式。':'有未填写的项目。','err');bad.focus();return}
   const cfAll=($n.value+' '+$e.value+' '+$m.value).toLowerCase();
   if($h.value||CF_BLOCK.some(w=>cfAll.includes(w.toLowerCase()))){setStatus('未能发送。请致电 070-8958-5090（10:00–18:00）与我们联系。','err');return}
-  cfBtn.disabled=true;cfBtn.textContent='发送中…';setStatus('');
+  cfBtn.disabled=true;cfBtn.textContent='发送中…';setStatus('可能需要约1分钟，请不要关闭此页面。');
+  const cfAbort=new AbortController(),cfTimer=setTimeout(()=>cfAbort.abort(),60000);
   try{
-    const res=await fetch('https://formsubmit.co/ajax/4cd6dfe65ff4767840a0287a1e655c4c',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+    const res=await fetch('https://formsubmit.co/ajax/4cd6dfe65ff4767840a0287a1e655c4c',{method:'POST',signal:cfAbort.signal,headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify({'お名前':$n.value.trim(),'メールアドレス':$e.value.trim(),'お問い合わせ内容':$m.value.trim(),_replyto:$e.value.trim(),_subject:'【礼武道場HP】お問い合わせ：'+$n.value.trim()+' 様',_template:'table',_honey:$h.value,_blacklist:CF_BLOCK.join(',')})});
-    const data=await res.json().catch(()=>({}));
+    const data=await res.json().catch(err=>{if(cfAbort.signal.aborted)throw err;return {}});
     if(!res.ok||String(data.success)==='false')throw new Error(data.message||res.status);
     cf.reset();setStatus('已发送。感谢您的咨询，我们确认内容后会尽快回复。','ok');
   }catch(err){
-    setStatus('发送失败。请直接发送邮件至 revedojo@gmail.com，或致电 070-8958-5090。','err');
-  }finally{cfBtn.disabled=false;cfBtn.textContent='发送'}
+    setStatus(cfAbort.signal.aborted?'无法确认是否发送成功。信息可能已经送达；如有急事，请直接发邮件至 revedojo@gmail.com，或致电 070-8958-5090（10:00–18:00）。':'发送失败。请直接发送邮件至 revedojo@gmail.com，或致电 070-8958-5090。','err');
+  }finally{clearTimeout(cfTimer);cfBtn.disabled=false;cfBtn.textContent='发送'}
 });
 const prefills={junior:'【青少年班体验申请（1小时 ¥1,100）】\n孩子姓名：\n年级·年龄：\n乒乓球经验：无 ／ 有（　年）\n希望日期时间：\n其他问题：'};
 document.addEventListener('click',e=>{const a=e.target.closest('[data-prefill]');if(!a)return;

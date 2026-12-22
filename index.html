@@ -628,16 +628,17 @@ cf.addEventListener('submit',async e=>{
   if(bad){setStatus(bad.type==='email'&&bad.value.trim()?'メールアドレスの形式をご確認ください。':'未入力の項目があります。','err');bad.focus();return}
   const cfAll=($n.value+' '+$e.value+' '+$m.value).toLowerCase();
   if($h.value||CF_BLOCK.some(w=>cfAll.includes(w.toLowerCase()))){setStatus('送信できませんでした。お手数ですが、070-8958-5090（10:00〜18:00）までお電話ください。','err');return}
-  cfBtn.disabled=true;cfBtn.textContent='送信中…';setStatus('');
+  cfBtn.disabled=true;cfBtn.textContent='送信中…';setStatus('1分ほどかかることがあります。このままお待ちください。');
+  const cfAbort=new AbortController(),cfTimer=setTimeout(()=>cfAbort.abort(),60000);
   try{
-    const res=await fetch('https://formsubmit.co/ajax/4cd6dfe65ff4767840a0287a1e655c4c',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+    const res=await fetch('https://formsubmit.co/ajax/4cd6dfe65ff4767840a0287a1e655c4c',{method:'POST',signal:cfAbort.signal,headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify({'お名前':$n.value.trim(),'メールアドレス':$e.value.trim(),'お問い合わせ内容':$m.value.trim(),_replyto:$e.value.trim(),_subject:'【礼武道場HP】お問い合わせ：'+$n.value.trim()+' 様',_template:'table',_honey:$h.value,_blacklist:CF_BLOCK.join(',')})});
-    const data=await res.json().catch(()=>({}));
+    const data=await res.json().catch(err=>{if(cfAbort.signal.aborted)throw err;return {}});
     if(!res.ok||String(data.success)==='false')throw new Error(data.message||res.status);
     cf.reset();setStatus('送信しました。お問い合わせありがとうございます。内容を確認のうえ、ご返信いたします。','ok');
   }catch(err){
-    setStatus('送信できませんでした。お手数ですが、revedojo@gmail.com へ直接メールいただくか、070-8958-5090 までお電話ください。','err');
-  }finally{cfBtn.disabled=false;cfBtn.textContent='送信する'}
+    setStatus(cfAbort.signal.aborted?'送信を確認できませんでした。届いている場合もありますが、お急ぎの方は revedojo@gmail.com へ直接メールいただくか、070-8958-5090（10:00〜18:00）までお電話ください。':'送信できませんでした。お手数ですが、revedojo@gmail.com へ直接メールいただくか、070-8958-5090 までお電話ください。','err');
+  }finally{clearTimeout(cfTimer);cfBtn.disabled=false;cfBtn.textContent='送信する'}
 });
 const prefills={junior:'【ジュニア教室 体験希望（1時間 ¥1,100）】\nお子さまのお名前：\n学年・年齢：\n卓球経験：なし ／ あり（　年）\nご希望の日時：\nその他ご質問：'};
 document.addEventListener('click',e=>{const a=e.target.closest('[data-prefill]');if(!a)return;
