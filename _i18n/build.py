@@ -151,7 +151,20 @@ def apply_seo(html, site, lang, page, base):
         html = html.replace('</title>', '</title>\n  ' + dtag, 1)
     return html.replace('</head>', tags + '\n</head>', 1)
 
+STOP = '''【停止しました】この仕組みは、今のサイトに対応していません（2026-12-22 確認）。
+このまま作り直すと、公開中のページが壊れます。
+  - 英・韓・中の各言語で、約160か所が日本語のまま出る
+  - 言語切替と検索向けの情報が二重になる
+  - sitemap.xml から tozai-line / line-guide / bench-guide が消える
+各言語のページ（en/ ko/ zh/）は、直接編集してください。
+訳文と仕組みを今のサイトに合わせて直した後に限り、I18N_FORCE=1 を付けて実行できます。'''
+
+def guard():
+    if os.environ.get('I18N_FORCE') != '1':
+        sys.exit(STOP)
+
 def build(site, out):
+    guard()
     cfg = SITES[site]
     tr = load(cfg['tr'])
     missing = {}

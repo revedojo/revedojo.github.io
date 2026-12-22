@@ -1,6 +1,7 @@
 import sys, os, re
 sys.path.insert(0, '/home/claude/i18n')
 import build, seo
+build.guard()   # sitemap.xml を古い内容で上書きするため、通常は止める
 root, site = sys.argv[1], sys.argv[2]
 cfg = build.SITES[site]
 for page in cfg['pages']:
