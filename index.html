@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" class="sw-new">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -468,7 +468,7 @@
     <div class="headrow">
       <div><p class="kicker">予約 — Reservation</p><h2>オンライン予約</h2>
         <p class="muted" style="max-width:640px;margin:16px 0 0">個人レッスン・各種教室・体験のお申し込みは、公式予約システムより24時間受け付けています。</p></div>
-      <a class="btn btn-ink" href="https://revedojo.resv.jp/" data-new="https://revedojo.net/yoyaku/" target="_blank" rel="noopener noreferrer">予約ページを別タブで開く →</a>
+      <a class="btn btn-ink" href="https://revedojo.net/yoyaku/" target="_blank" rel="noopener noreferrer">予約ページを別タブで開く →</a>
     </div>
     <div class="sw-pre yoyaku-notice" role="note"><b>2027年1月から予約システムが新しくなります</b><span>12月31日までは現在の予約サイトをご利用ください。1月1日以降のご予約は、新しい予約システムから受け付けます。</span><a href="https://revedojo.net/yoyaku/" target="_blank" rel="noopener noreferrer">1月以降の予約システムはこちら（revedojo.net/yoyaku/）→</a></div>
     <div class="steps">
@@ -477,10 +477,10 @@
       <div><span class="seal">三</span><span class="tx"><b>当日、道場へ</b>葛西駅 中央改札口より徒歩7分</span></div>
     </div>
     <div class="booking">
-      <div class="bar"><a href="https://revedojo.resv.jp/" data-new="https://revedojo.net/yoyaku/" target="_blank" rel="noopener noreferrer">RÊVE DOJO 公式予約システム <span aria-hidden="true">↗</span></a></div>
-      <div class="frame pre">
-        <p><span class="pre-t">ご予約は、下のボタンから予約サイト（別ページ）でお手続きください。</span><span class="post-t">予約画面が表示されない場合は、別タブでお開きください。</span><a class="btn btn-ink" href="https://revedojo.resv.jp/" data-new="https://revedojo.net/yoyaku/" target="_blank" rel="noopener noreferrer">予約ページを開く</a></p>
-        <iframe src="about:blank" data-src="https://revedojo.net/yoyaku/" title="礼武道場 公式オンライン予約" loading="lazy"></iframe>
+      <div class="bar"><a href="https://revedojo.net/yoyaku/" target="_blank" rel="noopener noreferrer">RÊVE DOJO 公式予約システム <span aria-hidden="true">↗</span></a></div>
+      <div class="frame">
+        <p><span class="pre-t">ご予約は、下のボタンから予約サイト（別ページ）でお手続きください。</span><span class="post-t">予約画面が表示されない場合は、別タブでお開きください。</span><a class="btn btn-ink" href="https://revedojo.net/yoyaku/" target="_blank" rel="noopener noreferrer">予約ページを開く</a></p>
+        <iframe src="https://revedojo.net/yoyaku/" title="礼武道場 公式オンライン予約" loading="lazy"></iframe>
       </div>
     </div>
   </div>
@@ -495,7 +495,7 @@
     </div>
     <div class="partner-acts">
       <a class="btn btn-ghost" href="https://backspin-tokyo.com/" target="_blank" rel="noopener noreferrer">バックスピントーキョーのサイトへ ↗</a>
-      <a class="btn btn-red" href="https://backspin-tokyo.resv.jp/" data-new="#reserve" target="_blank" rel="noopener noreferrer">予約サイトを見る</a>
+      <a class="btn btn-red" href="#reserve">予約サイトを見る</a>
     </div>
   </div>
 </section>
@@ -650,6 +650,5 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-prefill]')
 cf.querySelectorAll('input,textarea').forEach(f=>f.addEventListener('input',()=>f.removeAttribute('aria-invalid')));
 }
 </script>
-<script>(function(){if(Date.now()<Date.parse("2027-01-01T00:00:00+09:00"))return;document.querySelectorAll("[data-new]").forEach(function(a){var u=a.getAttribute("data-new");a.href=u;if(u.charAt(0)=="#")a.removeAttribute("target")});document.querySelectorAll("iframe[data-src]").forEach(function(f){f.src=f.getAttribute("data-src")});document.documentElement.classList.add("sw-new");document.querySelectorAll(".frame.pre").forEach(function(f){f.classList.remove("pre")});})();</script>
 </body>
 </html>
